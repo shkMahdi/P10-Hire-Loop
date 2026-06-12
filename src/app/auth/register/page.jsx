@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Eye, EyeSlash } from "@gravity-ui/icons";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { Description, Label, Radio, RadioGroup } from "@heroui/react";
 
 const RegisterPage = () => {
     const router = useRouter();
@@ -13,6 +14,8 @@ const RegisterPage = () => {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const [loading, setLoading] = useState(false);
+
+    const [role, setRole] = useState('seeker');
 
     const [formData, setFormData] = useState({
         name: "",
@@ -63,6 +66,7 @@ const RegisterPage = () => {
                 name: formData.name,
                 email: formData.email,
                 password: formData.password,
+                role 
             });
 
             if (error) {
@@ -160,7 +164,7 @@ const RegisterPage = () => {
                             </button>
                         </div>
 
-                        <div className="mt-3 text-xs space-y-1">
+                        {formData.password.length > 0 &&  <div className="mt-3 text-xs space-y-1">
                             <p className={passwordChecks.length ? "text-green-500" : "text-gray-500"}>
                                 ✓ Minimum 8 characters
                             </p>
@@ -180,7 +184,7 @@ const RegisterPage = () => {
                             <p className={passwordChecks.special ? "text-green-500" : "text-gray-500"}>
                                 ✓ One special character
                             </p>
-                        </div>
+                        </div>}
                     </div>
 
                     <div>
@@ -221,10 +225,32 @@ const RegisterPage = () => {
                         </p>
                     )}
 
+                    <div className="flex flex-col gap-4">
+                        <Label className="text-sm text-gray-300 block -mb-2">Select Role</Label>
+                        <RadioGroup defaultValue="seeker" name="role" orientation="horizontal" onChange={value => setRole(value)}>
+                            <Radio value="seeker">
+                                <Radio.Control>
+                                    <Radio.Indicator />
+                                </Radio.Control>
+                                <Radio.Content>
+                                    <Label className="text-xs text-gray-50/90 block">Seeker</Label>
+                                </Radio.Content>
+                            </Radio>
+                            <Radio value="recruiter">
+                                <Radio.Control>
+                                    <Radio.Indicator />
+                                </Radio.Control>
+                                <Radio.Content>
+                                    <Label className="text-xs text-gray-50/90">Rectuiter</Label>
+                                </Radio.Content>
+                            </Radio>
+                        </RadioGroup>
+                    </div>
+
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-[#635BFF] hover:bg-[#544BE5] transition py-3 rounded-xl text-white font-semibold disabled:opacity-50"
+                        className="w-full bg-[#0095FF] hover:bg-[#007acc] transition py-3 rounded-xl text-white font-semibold disabled:opacity-50"
                     >
                         {loading ? "Creating Account..." : "Create Account"}
                     </button>
@@ -234,7 +260,7 @@ const RegisterPage = () => {
                     Already have an account?{" "}
                     <Link
                         href="/auth/login"
-                        className="text-[#635BFF] font-medium"
+                        className="text-[#007acc] font-medium"
                     >
                         Sign In
                     </Link>
